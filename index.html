@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Faith Gacheri 🌊</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean-deep: #0a2342;
+      --ocean-mid: #1a4a7a;
+      --ocean-bright: #1e90d4;
+      --ocean-light: #64c8f0;
+      --ocean-foam: #a8e6f8;
+      --gold: #f0c060;
+      --gold-light: #fde68a;
+      --white: #f0f8ff;
+      --text-light: #e8f4fd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ocean-deep);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── ANIMATED OCEAN BACKGROUND ── */
+    .ocean-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, #040f2a 0%, #0a2342 30%, #0d3060 60%, #0f3d7a 100%);
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      width: 200%;
+      height: 180px;
+      background: radial-gradient(ellipse at center, transparent 60%, rgba(30,144,212,0.15) 100%);
+      border-radius: 50%;
+      animation: wave-drift linear infinite;
+      opacity: 0.4;
+    }
+    .wave:nth-child(1) { top: 10%; animation-duration: 18s; animation-delay: 0s; }
+    .wave:nth-child(2) { top: 35%; animation-duration: 24s; animation-delay: -6s; opacity: 0.25; }
+    .wave:nth-child(3) { top: 60%; animation-duration: 20s; animation-delay: -12s; opacity: 0.35; }
+    .wave:nth-child(4) { top: 80%; animation-duration: 16s; animation-delay: -4s; opacity: 0.2; }
+
+    @keyframes wave-drift {
+      0%   { transform: translateX(-50%) scaleY(1); }
+      50%  { transform: translateX(0%)   scaleY(1.3); }
+      100% { transform: translateX(-50%) scaleY(1); }
+    }
+
+    /* floating sparkles */
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--ocean-light);
+      animation: sparkle-float linear infinite;
+      opacity: 0;
+    }
+    @keyframes sparkle-float {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-20px) scale(1); opacity: 0; }
+    }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--ocean-light);
+      letter-spacing: 0.15em;
+      opacity: 0;
+      animation: fade-up 1s ease forwards 0.3s;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--ocean-foam) 0%, var(--white) 30%, var(--gold-light) 60%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fade-up 1.2s ease forwards 0.7s;
+      text-shadow: none;
+      filter: drop-shadow(0 0 40px rgba(100,200,240,0.4));
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--gold-light);
+      margin-top: 16px;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      animation: fade-up 1s ease forwards 1.2s;
+    }
+
+    .hero-divider {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ocean-bright), var(--gold), transparent);
+      margin: 32px auto;
+      opacity: 0;
+      animation: fade-up 1s ease forwards 1.5s;
+    }
+
+    .hero-message {
+      max-width: 600px;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.9;
+      color: var(--ocean-foam);
+      opacity: 0;
+      animation: fade-up 1s ease forwards 1.8s;
+    }
+
+    .scroll-cue {
+      margin-top: 50px;
+      opacity: 0;
+      animation: fade-up 1s ease forwards 2.4s;
+    }
+    .scroll-cue span {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ocean-light);
+      margin-bottom: 10px;
+    }
+    .scroll-arrow {
+      width: 24px;
+      height: 24px;
+      border-right: 2px solid var(--ocean-light);
+      border-bottom: 2px solid var(--ocean-light);
+      transform: rotate(45deg);
+      margin: 0 auto;
+      animation: bounce 1.5s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+
+    /* ── QUOTES ── */
+    .quotes-section {
+      padding: 100px 20px;
+    }
+
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+      color: var(--gold-light);
+      margin-bottom: 70px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .section-title.visible { opacity: 1; transform: translateY(0); }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .quote-card {
+      background: linear-gradient(135deg, rgba(26,74,122,0.5) 0%, rgba(10,35,66,0.7) 100%);
+      border: 1px solid rgba(100,200,240,0.25);
+      border-radius: 20px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.7s ease;
+      backdrop-filter: blur(10px);
+    }
+    .quote-card.visible { opacity: 1; transform: translateY(0); }
+    .quote-card:hover {
+      border-color: rgba(100,200,240,0.6);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(30,144,212,0.25);
+    }
+
+    .quote-card::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(100,200,240,0.12);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+      line-height: 1.85;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── PHOTO GALLERY ── */
+    .gallery-section {
+      padding: 100px 20px;
+      background: linear-gradient(180deg, transparent, rgba(10,60,100,0.3), transparent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(100,200,240,0.2);
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.7s ease;
+      aspect-ratio: 1;
+    }
+    .gallery-item.visible { opacity: 1; transform: scale(1); }
+
+    /* Make first photo larger — spans 2 cols */
+    .gallery-item:nth-child(1) {
+      grid-column: span 2;
+      aspect-ratio: 2/1;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10,35,66,0.6) 100%);
+      pointer-events: none;
+    }
+    .gallery-item:hover {
+      border-color: rgba(100,200,240,0.6);
+      box-shadow: 0 16px 50px rgba(30,144,212,0.3);
+    }
+
+    /* ── SPECIAL MESSAGE ── */
+    .message-section {
+      padding: 120px 20px;
+      text-align: center;
+    }
+
+    .message-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(30,144,212,0.15), rgba(10,35,66,0.5));
+      border: 1px solid rgba(240,192,96,0.3);
+      border-radius: 30px;
+      padding: 60px 50px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s ease;
+    }
+    .message-card.visible { opacity: 1; transform: translateY(0); }
+
+    .message-card::before {
+      content: '♡';
+      position: absolute;
+      top: -30px;
+      right: -20px;
+      font-size: 15rem;
+      color: rgba(240,192,96,0.05);
+      pointer-events: none;
+    }
+
+    .message-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--gold-light);
+      margin-bottom: 30px;
+    }
+
+    .message-card p {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      line-height: 2;
+      color: var(--ocean-foam);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .message-signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--gold);
+      margin-top: 30px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 60px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(100,200,240,0.15);
+    }
+
+    .footer-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      background: linear-gradient(135deg, var(--ocean-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-sub {
+      color: var(--ocean-light);
+      font-style: italic;
+      margin-top: 10px;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .message-card { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Ocean animated background -->
+<div class="ocean-bg" id="oceanBg">
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <p class="hero-label">✦ Today the ocean celebrates ✦</p>
+  <h1 class="hero-name">Faith Gacheri</h1>
+  <p class="hero-subtitle">Happy Birthday, my love 🌊</p>
+  <div class="hero-divider"></div>
+  <p class="hero-message">
+    On this beautiful day, the waves carry a thousand wishes just for you —
+    each one more radiant than the last, just like you are to me.
+  </p>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── QUOTES ── -->
+<section class="quotes-section">
+  <h2 class="section-title reveal">Words as beautiful as you</h2>
+  <div class="quotes-grid">
+
+    <div class="quote-card reveal">
+      <p class="quote-text">She is clothed in strength and dignity, and she laughs without fear of the future.</p>
+      <p class="quote-author">— Proverbs 31:25</p>
+    </div>
+
+    <div class="quote-card reveal">
+      <p class="quote-text">You are not just a drop in the ocean — you are the entire ocean in a single drop.</p>
+      <p class="quote-author">— Rumi</p>
+    </div>
+
+    <div class="quote-card reveal">
+      <p class="quote-text">Like the sea, she has many sides. Calm and powerful. Gentle and fierce. She is everything and she is enough.</p>
+      <p class="quote-author">— Atticus</p>
+    </div>
+
+    <div class="quote-card reveal">
+      <p class="quote-text">She was the kind of woman who made you feel that the world was full of possibility simply by being in it.</p>
+      <p class="quote-author">— Lang Leav</p>
+    </div>
+
+    <div class="quote-card reveal">
+      <p class="quote-text">Your soul is so full of light that even on the darkest of days, you illuminate every room you walk into.</p>
+      <p class="quote-author">— R.H. Sin</p>
+    </div>
+
+    <div class="quote-card reveal">
+      <p class="quote-text">Another year of you is the most beautiful thing the world could ask for. Happy Birthday.</p>
+      <p class="quote-author">— With all my love</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery-section">
+  <h2 class="section-title reveal">Moments of Faith 📷</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal"><img src="photo1.jpg" alt="Faith" /></div>
+    <div class="gallery-item reveal"><img src="photo2.jpg" alt="Faith" /></div>
+    <div class="gallery-item reveal"><img src="photo3.jpg" alt="Faith" /></div>
+    <div class="gallery-item reveal"><img src="photo4.jpg" alt="Faith" /></div>
+    <div class="gallery-item reveal"><img src="photo5.jpg" alt="Faith" /></div>
+    <div class="gallery-item reveal"><img src="photo6.jpg" alt="Faith" /></div>
+  </div>
+</section>
+
+<!-- ── PERSONAL MESSAGE ── -->
+<section class="message-section">
+  <div class="message-card reveal">
+    <h2>For You, Faith 💛</h2>
+    <p>
+      Every day with you is a reminder that the most beautiful things in life
+      are not found in grand gestures, but in quiet moments —
+      your laughter, your warmth, the way you light up a room without even trying.
+    </p>
+    <p>
+      On your birthday, I want you to know that you are deeply seen,
+      endlessly cherished, and impossibly loved.
+      May this year bring you everything your heart deserves
+      and more than you could ever imagine.
+    </p>
+    <div class="message-signature">Happy Birthday, Faith Gacheri 🌊✨</div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-name">Faith Gacheri</div>
+  <p class="footer-sub">Made with love, just for you 💙</p>
+</footer>
+
+<script>
+  // ── Floating sparkles
+  const bg = document.getElementById('oceanBg');
+  for (let i = 0; i < 35; i++) {
+    const sp = document.createElement('div');
+    sp.classList.add('sparkle');
+    const size = Math.random() * 5 + 2;
+    sp.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*10}s;
+      background: ${Math.random()>0.5 ? '#64c8f0' : '#f0c060'};
+      box-shadow: 0 0 ${size*2}px currentColor;
+    `;
+    bg.appendChild(sp);
+  }
+
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+        const idx = siblings.indexOf(el);
+        setTimeout(() => el.classList.add('visible'), idx * 120);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
